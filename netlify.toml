@@ -1,0 +1,10 @@
+# Static site. The build step only pulls the Higgsfield media bundle
+# (photos + film) into /assets if it is not already in the repo.
+[build]
+  publish = "."
+  command = "bash scripts/fetch-assets.sh"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
