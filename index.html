@@ -278,6 +278,53 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
 @media(max-width:980px){ .autogrid,.pkgs{grid-template-columns:1fr 1fr;} .howgrid{grid-template-columns:1fr;} }
 @media(max-width:640px){ .autogrid,.pkgs,.care{grid-template-columns:1fr;} .guar{grid-template-columns:1fr;text-align:left;} .filmband .fcap{padding:40px 16px 14px;} .filmband .fcap p{display:none;} }
 
+/* --- v3: motion system (inspired by WinAds) --- */
+header{transition:transform .35s cubic-bezier(.2,.8,.2,1), background .3s;}
+header.hide{transform:translateY(-100%);}
+header.scrolled{background:rgba(6,26,24,.96);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.strip{padding:10px 0 72px;overflow:hidden;}
+.strip .cap{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:26px;}
+.marquee{overflow:hidden;position:relative;}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:200;pointer-events:none;}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+.marquee-track{display:flex;gap:22px;width:max-content;will-change:transform;padding:24px 0;}
+.mcard{position:relative;flex:0 0 auto;width:250px;height:330px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 24px 50px rgba(0,0,0,.45);will-change:transform,opacity;}
+.mcard img,.mcard video{width:100%;height:100%;object-fit:cover;display:block;}
+.mcard .ml{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(to top,rgba(6,26,24,.95),transparent);font-family:'Manrope';font-weight:700;font-size:14px;}
+.mcard .ml small{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--accent-soft);text-transform:uppercase;margin-bottom:3px;font-weight:700;}
+.mcard .live{position:absolute;top:10px;left:10px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;background:rgba(6,26,24,.85);border:1px solid var(--line2);border-radius:100px;padding:3px 9px;color:#fff;}
+.mcard .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1.4s infinite;}
+.odos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:40px;}
+.odo{background:var(--bg);padding:28px 24px;}
+.odo .big{font-family:'Manrope';font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.03em;color:var(--text);}
+.odo .big i{font-style:normal;color:var(--accent);}
+.odo p{font-size:12.5px;color:var(--muted);margin-top:12px;max-width:220px;}
+.sfill{height:230vh;position:relative;}
+.sfill .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 24px;}
+.sfill .lines{max-width:960px;}
+.sf-line{display:block;font-family:'Manrope';font-weight:800;font-size:clamp(30px,5.4vw,66px);line-height:1.08;letter-spacing:-.03em;color:transparent;background:linear-gradient(90deg,var(--text) calc(var(--p,0)*100%),rgba(163,189,184,.18) calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text;}
+.sf-line em{font-style:normal;background:linear-gradient(90deg,var(--accent) calc(var(--p,0)*100%),rgba(45,212,191,.16) calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text;}
+.sfill .kicker{justify-content:flex-start;}
+.auto{cursor:pointer;position:relative;}
+.auto .vwrap{position:relative;}
+.auto .vwrap img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .35s;}
+.auto .vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;}
+.auto.playing .vwrap video{opacity:1;}
+.auto .play{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(6,26,24,.85);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:14px;transition:transform .25s;}
+.auto:hover .play{transform:scale(1.12);}
+.auto .hint{position:absolute;left:12px;top:12px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;font-weight:700;color:#fff;background:rgba(6,26,24,.8);border-radius:100px;padding:4px 10px;border:1px solid var(--line2);}
+dialog.lb{border:none;background:transparent;max-width:min(92vw,1100px);padding:0;margin:auto;}
+dialog.lb::backdrop{background:rgba(3,12,11,.88);backdrop-filter:blur(6px);}
+dialog.lb video{display:block;width:100%;max-height:78vh;border-radius:16px;background:#000;}
+dialog.lb .lbbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;}
+dialog.lb .lbbar b{font-family:'Manrope';font-size:17px;color:#fff;}
+dialog.lb .x{position:absolute;top:-46px;right:0;background:none;border:1px solid var(--line2);color:#fff;border-radius:100px;padding:6px 14px;cursor:pointer;font-size:13px;}
+.reveal{transition-delay:calc(var(--i,0)*80ms);}
+@media(max-width:980px){ .odos{grid-template-columns:1fr 1fr;} }
+@media(max-width:640px){ .mcard{width:190px;height:260px;} .sfill{height:200vh;} }
+@media (prefers-reduced-motion: reduce){ .marquee{overflow-x:auto;} .sfill{height:auto;} .sfill .stick{position:static;height:auto;padding:80px 24px;} .sf-line,.sf-line em{--p:1;} header.hide{transform:none;} }
+
 /* motion */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
 .reveal.in{opacity:1;transform:none;}
@@ -300,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
 </style>
 </head>
 <body id="top">
-<header>
+<header data-header>
   <div class="nav">
     <a href="#top" class="logo"><svg viewBox="6 6 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M104 60 A44 44 0 1 1 82 21.9" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round"/><circle cx="98.1" cy="38" r="7" fill="#F59E0B"/><path d="M44 82 V60 a16 16 0 0 1 32 0 V82" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>newvora</a>
     <nav class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#services">What we build</a><a href="#automations">AI automations</a><a href="#pricing">Pricing</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
@@ -337,7 +384,25 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
   </div>
 </section>
 
-<section style="padding:64px 24px 8px;">
+<section class="strip" aria-label="What we build and automate">
+  <p class="cap">Software we build · automations we run · for businesses like yours</p>
+  <div class="marquee" data-marquee data-coverflow data-speed="34">
+    <div class="marquee-track">
+      <div class="mcard" data-cf><video data-src="/demos/speed-to-lead.mp4" poster="/assets/photos/speed-to-lead.jpg" muted loop playsinline preload="none"></video><span class="live">LIVE DEMO</span><div class="ml"><small>AI automation</small>Speed-to-Lead</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/shop-owner-orders.jpg" alt="" loading="lazy"><div class="ml"><small>Retail</small>Orders, on his phone</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/dashboard-manager.jpg" alt="" loading="lazy"><div class="ml"><small>Internal tools</small>Live dashboards</div></div>
+      <div class="mcard" data-cf><video data-src="/demos/follow-up.mp4" poster="/assets/photos/follow-up.jpg" muted loop playsinline preload="none"></video><span class="live">LIVE DEMO</span><div class="ml"><small>AI automation</small>Follow-Up Engine</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/packing-orders.jpg" alt="" loading="lazy"><div class="ml"><small>E-commerce</small>Ordering platforms</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/team-web-app.jpg" alt="" loading="lazy"><div class="ml"><small>Web apps</small>Portals &amp; MVPs</div></div>
+      <div class="mcard" data-cf><video data-src="/demos/document-processing.mp4" poster="/assets/photos/document-processing.jpg" muted loop playsinline preload="none"></video><span class="live">LIVE DEMO</span><div class="ml"><small>AI automation</small>Document Processing</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/database-reactivation.jpg" alt="" loading="lazy"><div class="ml"><small>Local business</small>Customers who come back</div></div>
+      <div class="mcard" data-cf><img src="/assets/photos/developers.jpg" alt="" loading="lazy"><div class="ml"><small>Care</small>Updates twice a week</div></div>
+      <div class="mcard" data-cf><video data-src="/demos/reporting.mp4" poster="/assets/photos/reporting.jpg" muted loop playsinline preload="none"></video><span class="live">LIVE DEMO</span><div class="ml"><small>AI automation</small>Auto-Reporting</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:24px 24px 8px;">
   <div class="storyband">
     <div class="stage act1" id="story">
       <span class="acttag" id="acttag">9:02 AM — Monday</span>
@@ -403,14 +468,30 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
       <div class="fcap"><h3>From sticky notes and missed calls to software that runs itself.</h3><p>Enquiries answered, follow-ups sent, documents filed and reports delivered without anyone chasing them.</p></div>
     </div>
     <div class="autogrid">
-      <div class="auto"><video src="/demos/speed-to-lead.mp4" poster="/assets/photos/speed-to-lead.jpg" controls muted playsinline preload="none" aria-label="Speed-to-Lead demo"></video><div class="ab"><b>Speed-to-Lead</b><p>Every new enquiry gets a reply in seconds, day or night, with a time slot to book.</p></div></div>
-      <div class="auto"><video src="/demos/follow-up.mp4" poster="/assets/photos/follow-up.jpg" controls muted playsinline preload="none" aria-label="Follow-Up Engine demo"></video><div class="ab"><b>Follow-Up Engine</b><p>No quote or payment reminder slips through again.</p></div></div>
-      <div class="auto"><video src="/demos/database-reactivation.mp4" poster="/assets/photos/database-reactivation.jpg" controls muted playsinline preload="none" aria-label="Database Reactivation demo"></video><div class="ab"><b>Database Reactivation</b><p>Wake up old customers with personal, well-timed messages.</p></div></div>
-      <div class="auto"><video src="/demos/document-processing.mp4" poster="/assets/photos/document-processing.jpg" controls muted playsinline preload="none" aria-label="Document Processing demo"></video><div class="ab"><b>Document Processing</b><p>Invoices, bills and forms read, sorted and filed for you.</p></div></div>
-      <div class="auto"><video src="/demos/reporting.mp4" poster="/assets/photos/reporting.jpg" controls muted playsinline preload="none" aria-label="Auto-Reporting demo"></video><div class="ab"><b>Auto-Reporting</b><p>Your key numbers waiting in your inbox every morning.</p></div></div>
+      <div class="auto" tabindex="0" role="button" aria-label="Watch the Speed-to-Lead demo" data-lb="/demos/speed-to-lead.mp4" data-poster="/assets/photos/speed-to-lead.jpg" data-title="Speed-to-Lead"><div class="vwrap"><img src="/assets/photos/speed-to-lead.jpg" alt="" loading="lazy"><video data-hover="/demos/speed-to-lead.mp4" muted loop playsinline preload="none"></video><span class="hint">HOVER TO PREVIEW</span><span class="play" aria-hidden="true">▶</span></div><div class="ab"><b>Speed-to-Lead</b><p>Every new enquiry gets a reply in seconds, day or night, with a time slot to book.</p></div></div>
+      <div class="auto" tabindex="0" role="button" aria-label="Watch the Follow-Up Engine demo" data-lb="/demos/follow-up.mp4" data-poster="/assets/photos/follow-up.jpg" data-title="Follow-Up Engine"><div class="vwrap"><img src="/assets/photos/follow-up.jpg" alt="" loading="lazy"><video data-hover="/demos/follow-up.mp4" muted loop playsinline preload="none"></video><span class="hint">HOVER TO PREVIEW</span><span class="play" aria-hidden="true">▶</span></div><div class="ab"><b>Follow-Up Engine</b><p>No quote or payment reminder slips through again.</p></div></div>
+      <div class="auto" tabindex="0" role="button" aria-label="Watch the Database Reactivation demo" data-lb="/demos/database-reactivation.mp4" data-poster="/assets/photos/database-reactivation.jpg" data-title="Database Reactivation"><div class="vwrap"><img src="/assets/photos/database-reactivation.jpg" alt="" loading="lazy"><video data-hover="/demos/database-reactivation.mp4" muted loop playsinline preload="none"></video><span class="hint">HOVER TO PREVIEW</span><span class="play" aria-hidden="true">▶</span></div><div class="ab"><b>Database Reactivation</b><p>Wake up old customers with personal, well-timed messages.</p></div></div>
+      <div class="auto" tabindex="0" role="button" aria-label="Watch the Document Processing demo" data-lb="/demos/document-processing.mp4" data-poster="/assets/photos/document-processing.jpg" data-title="Document Processing"><div class="vwrap"><img src="/assets/photos/document-processing.jpg" alt="" loading="lazy"><video data-hover="/demos/document-processing.mp4" muted loop playsinline preload="none"></video><span class="hint">HOVER TO PREVIEW</span><span class="play" aria-hidden="true">▶</span></div><div class="ab"><b>Document Processing</b><p>Invoices, bills and forms read, sorted and filed for you.</p></div></div>
+      <div class="auto" tabindex="0" role="button" aria-label="Watch the Auto-Reporting demo" data-lb="/demos/reporting.mp4" data-poster="/assets/photos/reporting.jpg" data-title="Auto-Reporting"><div class="vwrap"><img src="/assets/photos/reporting.jpg" alt="" loading="lazy"><video data-hover="/demos/reporting.mp4" muted loop playsinline preload="none"></video><span class="hint">HOVER TO PREVIEW</span><span class="play" aria-hidden="true">▶</span></div><div class="ab"><b>Auto-Reporting</b><p>Your key numbers waiting in your inbox every morning.</p></div></div>
       <div class="auto cta"><div class="kicker" style="margin-bottom:10px;">not on the list?</div><b style="font-family:'Manrope';font-size:18px;">If your team does it by hand every day, we can automate it.</b><p style="font-size:13px;color:var(--muted);margin:8px 0 18px;">Tell us the task. We will tell you honestly whether software can take it over, and what it would cost.</p><a class="btn btn-book" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener">Book a 30-min call</a></div>
     </div>
+    <div class="odos" data-reveal-group>
+      <div class="odo" data-odo data-value="30"><div class="big"><span data-odo-num>0</span><i> days</i></div><p>Money-back window. Not happy? Your advance comes back in full.</p></div>
+      <div class="odo" data-odo data-value="2"><div class="big"><span data-odo-num>0</span><i> weeks</i></div><p>From kickoff call to a live AI automation running in your business.</p></div>
+      <div class="odo" data-odo data-value="2"><div class="big"><span data-odo-num>0</span><i>× / week</i></div><p>Updates with your requested changes, every week after launch.</p></div>
+      <div class="odo" data-odo data-value="100"><div class="big"><span data-odo-num>0</span><i>%</i></div><p>Yours. The code, the data and every account we set up.</p></div>
+    </div>
   </div>
+</section>
+
+<section class="sfill" data-scrollfill aria-label="Our promise">
+  <div class="stick"><div class="lines">
+    <div class="kicker">our promise</div>
+    <span class="sf-line">A fixed price before we start.</span>
+    <span class="sf-line">Every line of code is <em>yours.</em></span>
+    <span class="sf-line">Updates ship <em>twice a week.</em></span>
+    <span class="sf-line">Not happy in 30 days? <em>Full refund.</em></span>
+  </div></div>
 </section>
 
 <section id="pricing">
@@ -530,6 +611,8 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
   </div>
 </footer>
 
+<dialog class="lb" data-lightbox aria-label="Demo video"><button class="x" data-lb-close>Close ✕</button><div data-lb-body></div></dialog>
+
 <script>
 /* Hero media collage */
 (function(){
@@ -572,6 +655,90 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
   v.src=m?'/assets/film/chaos-to-system-mobile.mp4':'/assets/film/chaos-to-system.mp4';
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.controls=true; return; }
   v.play().catch(()=>{});
+})();
+
+/* Motion system — scroll-velocity coverflow, odometers, scroll-fill, hover-play, lightbox, smart header */
+(function(){
+  const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $$=(q,r=document)=>Array.from(r.querySelectorAll(q));
+  /* scroll velocity */
+  let lastY=scrollY,lastT=performance.now(),vel=0,dir=1;
+  addEventListener('scroll',()=>{const t=performance.now(),dy=scrollY-lastY,dt=Math.max(16,t-lastT);vel=Math.abs(dy)/dt*1000;if(dy)dir=dy>0?1:-1;lastY=scrollY;lastT=t;},{passive:true});
+  /* coverflow marquee */
+  const mq=[];
+  $$('[data-marquee]').forEach(el=>{
+    const tr=el.querySelector('.marquee-track'); if(!tr) return;
+    if(RM){ $$('video[data-src]',tr).forEach(v=>{v.removeAttribute('data-src');}); return; }
+    tr.innerHTML+=tr.innerHTML;
+    const m={el,tr,rest:+(el.dataset.speed||24),x:0,v:0,vis:false,paused:false,w:0,cf:null};
+    m.v=m.rest;
+    const measure=()=>{m.w=tr.scrollWidth/2;const els=$$('[data-cf]',tr);m.cf={els,off:els.map(e=>e.offsetLeft+e.offsetWidth/2),vw:el.clientWidth};};
+    measure(); addEventListener('resize',measure); addEventListener('load',measure);
+    el.addEventListener('mouseenter',()=>m.paused=true); el.addEventListener('mouseleave',()=>m.paused=false);
+    new IntersectionObserver(([e])=>m.vis=e.isIntersecting).observe(el);
+    mq.push(m);
+  });
+  let prev=performance.now(),boost=0;
+  function tick(now){
+    const dt=Math.min(64,now-prev)/1000; prev=now;
+    const target=Math.min(vel/320,2.2); boost+=(target-boost)*Math.min(1,dt*(target>boost?10:1.4)); vel*=Math.pow(.05,dt/.6);
+    for(const m of mq){
+      if(!m.vis||!m.w) continue;
+      const goal=m.paused?0:m.rest*(1+boost);
+      m.v+=(goal-m.v)*Math.min(1,dt*5); m.x-=m.v*dt*dir;
+      if(m.x<=-m.w) m.x+=m.w; if(m.x>0) m.x-=m.w;
+      m.tr.style.transform='translate3d('+m.x+'px,0,0)';
+      const half=m.cf.vw/2;
+      m.cf.els.forEach((c,i)=>{const d=(m.cf.off[i]+m.x-half)/half,a=Math.min(1.4,Math.abs(d));
+        c.style.transform='perspective(1400px) rotateY('+(-d*22).toFixed(2)+'deg) scale('+(1-a*.18).toFixed(3)+') translateZ('+(-a*60).toFixed(1)+'px)';
+        c.style.opacity=(1-Math.pow(a,1.6)*.45).toFixed(3); c.style.zIndex=String(100-Math.round(a*50));});
+    }
+    requestAnimationFrame(tick);
+  }
+  if(mq.length) requestAnimationFrame(tick);
+  /* lazy videos: play only while visible */
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!RM)v.play().catch(()=>{});}else v.pause();}),{rootMargin:'200px 0px'});
+  $$('video[data-src]').forEach(v=>vio.observe(v));
+  /* staggered groups */
+  $$('[data-reveal-group]').forEach(g=>Array.from(g.children).forEach((c,i)=>c.style.setProperty('--i',i)));
+  /* odometers */
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  const oio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;oio.unobserve(e.target);
+    const el=e.target,to=+el.dataset.value,num=el.querySelector('[data-odo-num]');
+    if(RM){num.textContent=fmt(to);return;}
+    const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1300),k=1-Math.pow(1-p,4);num.textContent=fmt(to*k);if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);
+  }),{threshold:.4});
+  $$('[data-odo]').forEach(o=>oio.observe(o));
+  /* scroll-fill statement */
+  $$('[data-scrollfill]').forEach(sec=>{
+    const lines=$$('.sf-line',sec);
+    if(RM){lines.forEach(l=>l.style.setProperty('--p','1'));return;}
+    const upd=()=>{const r=sec.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span*.86)));
+      lines.forEach((l,i)=>l.style.setProperty('--p',Math.min(1,Math.max(0,p*lines.length-i)).toFixed(3)));};
+    addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  });
+  /* hover-to-preview demo cards */
+  $$('.auto[data-lb]').forEach(card=>{
+    const v=card.querySelector('video[data-hover]'); if(!v) return;
+    if(window.matchMedia&&matchMedia('(hover:hover)').matches&&!RM){
+      card.addEventListener('mouseenter',()=>{if(!v.src)v.src=v.dataset.hover;v.play().then(()=>card.classList.add('playing')).catch(()=>{});});
+      card.addEventListener('mouseleave',()=>{v.pause();card.classList.remove('playing');});
+    } else { const h=card.querySelector('.hint'); if(h) h.textContent='TAP TO WATCH'; }
+  });
+  /* lightbox */
+  const dlg=document.querySelector('[data-lightbox]'),body=document.querySelector('[data-lb-body]');
+  const open=el=>{ if(!dlg||!body||!dlg.showModal) return;
+    body.innerHTML='<video src="'+el.dataset.lb+'" poster="'+(el.dataset.poster||'')+'" controls autoplay playsinline></video><div class="lbbar"><b>'+(el.dataset.title||'')+'</b><a class="btn btn-book" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener">Get this for your business →</a></div>';
+    dlg.showModal(); };
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-lb]');if(!el)return;e.preventDefault();open(el);});
+  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-lb]')){e.preventDefault();open(e.target);}});
+  if(dlg){ dlg.addEventListener('close',()=>{body.innerHTML='';}); dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+    const x=dlg.querySelector('[data-lb-close]'); if(x) x.addEventListener('click',()=>dlg.close()); }
+  /* smart header */
+  const hdr=document.querySelector('[data-header]'); let py=scrollY;
+  addEventListener('scroll',()=>{ if(!hdr) return; hdr.classList.toggle('scrolled',scrollY>24);
+    const menuOpen=document.getElementById('navlinks').classList.contains('open');
+    if(!RM&&!menuOpen) hdr.classList.toggle('hide',scrollY>400&&scrollY>py); py=scrollY; },{passive:true});
 })();
 
 /* Rakesh story — honest captions */
