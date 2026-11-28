@@ -284,7 +284,9 @@ header.hide{transform:translateY(-100%);}
 header.scrolled{background:rgba(6,26,24,.96);box-shadow:0 10px 30px rgba(0,0,0,.35);}
 .strip{padding:10px 0 72px;overflow:hidden;}
 .strip .cap{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:26px;}
-.marquee{overflow:hidden;position:relative;}
+html,body{overflow-x:clip;}
+.marquee{overflow:hidden;position:relative;contain:paint;}
+.strip{contain:paint;}
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:200;pointer-events:none;}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
 .marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
