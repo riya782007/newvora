@@ -249,6 +249,8 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
 .cmp td{color:var(--muted);}
 .cmp td.us{background:var(--accent-dim);color:var(--text);font-weight:700;}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none;}
+.swipe{display:none;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent);margin:22px 0 -26px;}
+@media(max-width:760px){.swipe{display:block;}}
 .note{font-size:11.5px;color:var(--dim);margin-top:10px;}
 .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
 .pkg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;position:relative;}
@@ -416,6 +418,7 @@ footer{border-top:1px solid var(--line);padding:38px 24px;}
     <div class="kicker">pricing · compare before you decide</div>
     <h2>Agency quality, without the agency bill.</h2>
     <p class="lead">Fixed prices, no hourly billing, and you own everything. Here is how we compare with the usual options.</p>
+    <p class="swipe">Swipe to compare →</p>
     <div class="cmpwrap">
       <table class="cmp">
         <thead><tr><th></th><th class="us">Newvora</th><th>US / UK agency</th><th>Offshore agency</th><th>Freelancer</th></tr></thead>
