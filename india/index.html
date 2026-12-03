@@ -361,6 +361,38 @@ select.finput{appearance:auto;}
 .fab-wa{position:fixed;right:22px;bottom:22px;z-index:95;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);}
 .fab-wa svg{width:30px;height:30px;fill:#052e16;}
 @media(max-width:760px){ .ways{grid-template-columns:1fr;} .stickybook{display:flex;} .fab-wa{display:none;} body{padding-bottom:72px;} }
+
+/* one-click email + responsive header (3 Dec) */
+.ml-ic{width:18px;height:18px;fill:currentColor;flex:none;}
+.btn-mail{background:#e8f6f4;color:#06302b;font-weight:700;}
+.btn-mail:hover{filter:brightness(1.05);transform:translateY(-1px);}
+.navlinks a{white-space:nowrap;}
+.nav .btn{white-space:nowrap;}
+.nav .btn-mail .lbl{display:inline;}
+.fab-mail{position:fixed;right:28px;bottom:90px;z-index:95;width:44px;height:44px;border-radius:50%;background:#e8f6f4;color:#06302b;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.fab-mail .ml-ic{width:22px;height:22px;}
+.mtoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:120;background:#0f2a27;border:1px solid var(--line2);color:var(--text);font-size:13.5px;padding:12px 16px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.45);transition:.25s;max-width:calc(100vw - 32px);text-align:center;}
+.mtoast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+.mtoast a{color:var(--accent);font-weight:600;text-decoration:underline;}
+@media(max-width:1180px){
+  .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:18px 24px;gap:16px;}
+  .navlinks.open{display:flex;}
+  .burger{display:block;}
+}
+@media(max-width:760px){
+  .fab-mail{display:none;}
+  .nav{padding:12px 16px;}
+  .logo{font-size:17px;} .logo svg{width:26px;height:26px;}
+  .nav > div{gap:6px !important;}
+  .nav .btn{padding:9px 12px;}
+  .nav .btn-mail .lbl{display:none;}
+  .hero-ctas{display:grid;grid-template-columns:1fr 1fr;}
+  .hero-ctas .btn{width:100%;padding:13px 12px;}
+  .hero-ctas .btn-line{grid-column:1 / -1;}
+  .stickybook .btn{padding:12px 6px;font-size:13.5px;}
+  .stickybook .btn-mail{flex:0 0 52px;}
+}
+@media(max-width:380px){ .nav .btn-wa{font-size:12px;padding:9px 10px;} .nav .btn-wa .wa-ic{display:none;} }
 </style>
 </head>
 <body id="top">
@@ -369,6 +401,7 @@ select.finput{appearance:auto;}
     <a href="#top" class="logo"><svg viewBox="6 6 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M104 60 A44 44 0 1 1 82 21.9" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round"/><circle cx="98.1" cy="38" r="7" fill="#F59E0B"/><path d="M44 82 V60 a16 16 0 0 1 32 0 V82" fill="none" stroke="#2DD4BF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>newvora</a>
     <nav class="navlinks" id="navlinks"><a href="#work">Work</a><a href="#services">What we build</a><a href="#automations">AI automations</a><a href="#pricing">Pricing</a><a href="#how">How we work</a><a href="#faq">FAQ</a></nav>
     <div style="display:flex;gap:10px;align-items:center;">
+      <a class="btn btn-mail" data-mail="header" href="mailto:riya@newvora.in?subject=Project%20enquiry%20%28India%29%20from%20newvora.in&body=Hi%20Riya%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20project.%0A%0ABusiness%3A%0AWhat%20we%20need%3A%0ABest%20time%20/%20way%20to%20reach%20me%3A%0A%0AThanks" aria-label="Email us"><svg class="ml-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg><span class="lbl">Email us</span></a>
       <a class="btn btn-wa" href="#contact"><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>Start a project</a>
       <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
     </div>
@@ -383,6 +416,7 @@ select.finput{appearance:auto;}
       <p class="lead">We study how your business actually operates, then design and build a personalised application around it — software that makes your work faster and your brand look the way it deserves to.</p>
       <div class="hero-ctas">
         <a class="btn btn-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20want%20to%20discuss%20a%20software%20project%20for%20my%20business." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp us</a>
+        <a class="btn btn-mail" data-mail="hero" href="mailto:riya@newvora.in?subject=Project%20enquiry%20%28India%29%20from%20newvora.in&body=Hi%20Riya%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20project.%0A%0ABusiness%3A%0AWhat%20we%20need%3A%0ABest%20time%20/%20way%20to%20reach%20me%3A%0A%0AThanks"><svg class="ml-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg>Email us</a>
         <a href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener" class="btn btn-line">Book a 30-min call</a>
       </div>
       <div class="metricbar">
@@ -578,7 +612,7 @@ select.finput{appearance:auto;}
         <a class="way" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener"><b>Book a Google Meet</b><span>Pick any open slot. Takes 30 seconds.</span></a>
         <a class="way" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><b><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp us now</b><span>+91 83770 62790 · we reply personally</span></a>
         <a class="way" href="#pForm" onclick="document.getElementById('p-name').focus();"><b>Ask us to call you</b><span>Phone, WhatsApp call or Meet, at a time you choose.</span></a>
-        <a class="way" href="mailto:riya@newvora.in?subject=Project%20enquiry"><b>Email</b><span>riya@newvora.in</span></a>
+        <a class="way" data-mail="contact" href="mailto:riya@newvora.in?subject=Project%20enquiry%20%28India%29%20from%20newvora.in&body=Hi%20Riya%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20project.%0A%0ABusiness%3A%0AWhat%20we%20need%3A%0ABest%20time%20/%20way%20to%20reach%20me%3A%0A%0AThanks"><b><svg class="ml-ic" style="fill:var(--accent)" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg>Email us</b><span>riya@newvora.in</span></a>
       </div>
       <p class="waysnote">Prefer to meet? We come to your office anywhere in Delhi NCR. We work across India, the US and the UK, in your time zone.</p>
     </div>
@@ -798,10 +832,18 @@ select.finput{appearance:auto;}
       if(!r.ok) throw 0;
       done();
     }catch(_){
+      // Could not save automatically: let the visitor pick how to send it (no forced WhatsApp)
       const keep=['name','phone','business','preferred_way','best_time','email','message'];
       const msg='Call back request:\n'+keep.filter(k=>fd.get(k)).map(k=>k.replace('_',' ')+': '+fd.get(k)).join('\n');
-      window.open('https://wa.me/918377062790?text='+encodeURIComponent(msg),'_blank');
-      done();
+      const mail='mailto:riya@newvora.in?subject='+encodeURIComponent('Call back request from newvora.in')+'&body='+encodeURIComponent(msg);
+      const wa='https://wa.me/918377062790?text='+encodeURIComponent(msg);
+      const viaWa=/whatsapp/i.test(fd.get('preferred_way')||'');
+      let box=document.getElementById('pFallback');
+      if(!box){ box=document.createElement('div'); box.id='pFallback'; box.style.cssText='margin-top:14px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;font-size:14px;'; f.appendChild(box); }
+      const bMail='<a class="btn btn-mail" data-mail="form" href="'+mail+'" style="flex:1">Send by email</a>';
+      const bWa='<a class="btn btn-wa" href="'+wa+'" target="_blank" rel="noopener" style="flex:1">Send on WhatsApp</a>';
+      box.innerHTML='<p style="margin:0 0 10px">Our form did not go through just now. One tap sends your details to Riya instead:</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+(viaWa?bWa+bMail:bMail+bWa)+'</div>';
+      return;
     }
   });
 })();
@@ -869,7 +911,29 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>document.getEl
 <div class="stickybook" aria-label="Book a call">
   <a class="btn btn-book" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener">Book a free call</a>
   <a class="btn btn-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp</a>
+  <a class="btn btn-mail" data-mail="sticky" href="mailto:riya@newvora.in?subject=Project%20enquiry%20%28India%29%20from%20newvora.in&body=Hi%20Riya%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20project.%0A%0ABusiness%3A%0AWhat%20we%20need%3A%0ABest%20time%20/%20way%20to%20reach%20me%3A%0A%0AThanks" aria-label="Email us"><svg class="ml-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg></a>
 </div>
+<a class="fab-mail" data-mail="fab" href="mailto:riya@newvora.in?subject=Project%20enquiry%20%28India%29%20from%20newvora.in&body=Hi%20Riya%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20project.%0A%0ABusiness%3A%0AWhat%20we%20need%3A%0ABest%20time%20/%20way%20to%20reach%20me%3A%0A%0AThanks" aria-label="Email Newvora"><svg class="ml-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-7.4 5.2a1 1 0 0 1-1.2 0L4 7.4ZM5.6 7l6.4 4.5L18.4 7H5.6Z"/></svg></a>
 <a class="fab-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp Newvora"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg></a>
+
+<script>
+/* one-click email: opens the mail app with a ready subject; also copies the address and offers Gmail as a fallback */
+(function(){
+  var ADDR='riya@newvora.in';
+  var t=document.createElement('div'); t.className='mtoast'; t.setAttribute('role','status'); document.body.appendChild(t);
+  var timer;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-mail]'); if(!a) return;
+    var href=a.getAttribute('href')||'';
+    var q=href.split('?')[1]||'';
+    var p=new URLSearchParams(q);
+    var gm='https://mail.google.com/mail/?view=cm&fs=1&to='+ADDR+'&su='+encodeURIComponent(p.get('subject')||'Project enquiry')+'&body='+encodeURIComponent(p.get('body')||'');
+    try{ navigator.clipboard && navigator.clipboard.writeText(ADDR); }catch(_){}
+    t.innerHTML='Opening your email app&hellip; '+ADDR+' is copied. <a href="'+gm+'" target="_blank" rel="noopener">Use Gmail instead</a>';
+    t.classList.add('show'); clearTimeout(timer); timer=setTimeout(function(){t.classList.remove('show');},7000);
+    try{ if(window.gtag) gtag('event','email_click',{location:a.dataset.mail}); }catch(_){}
+  });
+})();
+</script>
 </body>
 </html>
