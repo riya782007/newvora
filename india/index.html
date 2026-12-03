@@ -346,6 +346,21 @@ dialog.lb .x{position:absolute;top:-46px;right:0;background:none;border:1px soli
   .workgrid,.upsell{grid-template-columns:1fr;}
   .hero-ctas .btn{flex:1;}
 }
+
+/* contact ways + sticky booking bar (3 Dec) */
+.ways{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.way{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--panel2);transition:.15s;}
+.way:hover{border-color:var(--accent);}
+.way b{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text);}
+.way b .wa-ic{width:18px;height:18px;fill:var(--wa);}
+.way span{font-size:13px;color:var(--muted,#9fb3b0);}
+.waysnote{margin-top:14px;font-size:13.5px;color:var(--muted,#9fb3b0);}
+select.finput{appearance:auto;}
+.stickybook{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,26,24,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);}
+.stickybook .btn{flex:1;padding:12px 10px;font-size:14px;}
+.fab-wa{position:fixed;right:22px;bottom:22px;z-index:95;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.fab-wa svg{width:30px;height:30px;fill:#052e16;}
+@media(max-width:760px){ .ways{grid-template-columns:1fr;} .stickybook{display:flex;} .fab-wa{display:none;} body{padding-bottom:72px;} }
 </style>
 </head>
 <body id="top">
@@ -557,22 +572,32 @@ dialog.lb .x{position:absolute;top:-46px;right:0;background:none;border:1px soli
   <div class="wrap">
     <div>
       <div class="kicker">start a project</div>
-      <h2>Tell us what you need.</h2>
-      <p class="lead">Message us however you like — we reply personally, and we start by understanding your business, not by selling.</p>
-      <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
-        <a class="btn btn-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20want%20to%20discuss%20a%20software%20project." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp · +91 83770 62790</a>
-        <a class="btn btn-line" href="mailto:riya@newvora.in">riya@newvora.in</a>
+      <h2>Talk to us the way that suits you.</h2>
+      <p class="lead">A free 30-minute conversation with the founder. No pitch deck and no obligation: we understand your business, show you working systems, and send a written plan with a fixed quote within 48 hours. If a ready-made tool fits you better, we will tell you.</p>
+      <div class="ways">
+        <a class="way" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener"><b>Book a Google Meet</b><span>Pick any open slot. Takes 30 seconds.</span></a>
+        <a class="way" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><b><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp us now</b><span>+91 83770 62790 · we reply personally</span></a>
+        <a class="way" href="#pForm" onclick="document.getElementById('p-name').focus();"><b>Ask us to call you</b><span>Phone, WhatsApp call or Meet, at a time you choose.</span></a>
+        <a class="way" href="mailto:riya@newvora.in?subject=Project%20enquiry"><b>Email</b><span>riya@newvora.in</span></a>
       </div>
+      <p class="waysnote">Prefer to meet? We come to your office anywhere in Delhi NCR. We work across India, the US and the UK, in your time zone.</p>
     </div>
     <div style="background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:30px;">
-      <form id="pForm">
-        <label class="flabel">Your name *</label><input class="finput" id="p-name" required>
-        <label class="flabel">Business name</label><input class="finput" id="p-biz">
-        <label class="flabel">Phone / WhatsApp *</label><input class="finput" id="p-phone" required>
-        <label class="flabel">Email</label><input class="finput" id="p-email" type="email">
-        <label class="flabel">What do you want built?</label><textarea class="finput" id="p-msg" rows="4" placeholder="Tell us about your business and what you have in mind…"></textarea>
-        <button class="btn btn-wa" type="submit" style="margin-top:18px;width:100%;">Send — we&#39;ll reach out</button>
-        <div id="pOk" style="display:none;margin-top:14px;color:var(--green);font-weight:600;font-size:14px;">Received. We&#39;ll reach out to you shortly — thank you.</div>
+      <form id="pForm" name="project" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="project"><input type="hidden" name="page" value="india">
+        <p style="display:none"><label>Leave empty <input name="bot-field"></label></p>
+        <div class="flabel" style="font-size:15px;font-weight:700;color:var(--text);margin:0 0 6px;">Request a call back</div>
+        <label class="flabel">Your name *</label><input class="finput" id="p-name" name="name" required autocomplete="name">
+        <label class="flabel">Phone / WhatsApp *</label><input class="finput" id="p-phone" name="phone" required inputmode="tel" autocomplete="tel">
+        <label class="flabel">Business name</label><input class="finput" id="p-biz" name="business" autocomplete="organization">
+        <label class="flabel">How should we reach you?</label>
+        <select class="finput" id="p-way" name="preferred_way"><option>WhatsApp message</option><option>Phone call</option><option>Google Meet</option><option>Meet in person (Delhi NCR)</option><option>Email</option></select>
+        <label class="flabel">Best time</label>
+        <select class="finput" id="p-time" name="best_time"><option>Anytime</option><option>Morning (9 am - 12 pm)</option><option>Afternoon (12 - 5 pm)</option><option>Evening (5 - 9 pm)</option><option>Weekend</option></select>
+        <label class="flabel">Email (optional)</label><input class="finput" id="p-email" name="email" type="email" autocomplete="email">
+        <label class="flabel">What do you want built or automated? (optional)</label><textarea class="finput" id="p-msg" name="message" rows="3" placeholder="A line is enough, e.g. &quot;we lose leads on WhatsApp&quot;"></textarea>
+        <button class="btn btn-book" type="submit" style="margin-top:18px;width:100%;">Request my call back</button>
+        <div id="pOk" style="display:none;margin-top:14px;color:var(--green);font-weight:600;font-size:14px;">Got it, thank you. Riya will reach you at the time you chose.</div>
       </form>
     </div>
   </div>
@@ -761,25 +786,45 @@ dialog.lb .x{position:absolute;top:-46px;right:0;background:none;border:1px soli
   })();
 })();
 
-/* project form */
+/* project form: Netlify Forms, WhatsApp as backup (3 Dec) */
 (function(){
   const f=document.getElementById('pForm'); if(!f) return;
   f.addEventListener('submit', async e=>{
     e.preventDefault();
-    const p={ business:(document.getElementById('p-biz').value||document.getElementById('p-name').value).trim(),
-      name:document.getElementById('p-name').value.trim(), phone:document.getElementById('p-phone').value.trim(),
-      email:document.getElementById('p-email').value.trim(), workflow:'custom-project',
-      notes:document.getElementById('p-msg').value.trim() };
+    const fd=new FormData(f);
+    const done=()=>{ f.querySelectorAll('input,textarea,button,select').forEach(x=>x.disabled=true); document.getElementById('pOk').style.display='block'; };
     try{
-      const r=await fetch('/api/onboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});
       if(!r.ok) throw 0;
-      f.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);
-      document.getElementById('pOk').style.display='block';
+      done();
     }catch(_){
-      const msg='New project enquiry:\n'+Object.entries(p).filter(([k,v])=>v&&k!=='workflow').map(([k,v])=>k+': '+v).join('\n');
+      const keep=['name','phone','business','preferred_way','best_time','email','message'];
+      const msg='Call back request:\n'+keep.filter(k=>fd.get(k)).map(k=>k.replace('_',' ')+': '+fd.get(k)).join('\n');
       window.open('https://wa.me/918377062790?text='+encodeURIComponent(msg),'_blank');
-      document.getElementById('pOk').style.display='block';
+      done();
     }
+  });
+})();
+
+/* Calendly opens as a pop-up on the page; falls back to the normal link */
+(function(){
+  const URL='https://calendly.com/ry342315/30min';
+  let loading=null;
+  function load(){
+    if(window.Calendly) return Promise.resolve();
+    if(loading) return loading;
+    loading=new Promise((res,rej)=>{
+      const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l);
+      const s=document.createElement('script'); s.src='https://assets.calendly.com/assets/external/widget.js'; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s);
+    });
+    return loading;
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="'+URL+'"]'); if(!a) return;
+    e.preventDefault();
+    const src=location.pathname.indexOf('/india')===0?'india':'home';
+    const url=URL+'?hide_gdpr_banner=1&utm_source=newvora.in&utm_medium=website&utm_campaign='+src;
+    load().then(()=>Calendly.initPopupWidget({url})).catch(()=>window.open(url,'_blank'));
   });
 })();
 
@@ -820,5 +865,11 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>document.getEl
   }
 })();
 </script>
+
+<div class="stickybook" aria-label="Book a call">
+  <a class="btn btn-book" href="https://calendly.com/ry342315/30min" target="_blank" rel="noopener">Book a free call</a>
+  <a class="btn btn-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg>WhatsApp</a>
+</div>
+<a class="fab-wa" href="https://wa.me/918377062790?text=Hi%20Newvora%2C%20I%20saw%20your%20India%20pricing%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp Newvora"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.3 1.5Z"/></svg></a>
 </body>
 </html>
