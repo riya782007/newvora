@@ -282,7 +282,7 @@
     });
   });
 
-  /* Netlify Project Form + WhatsApp/Email Fallback */
+  /* Project Form (Vercel function /api/project, emails via Resend) + WhatsApp/Email Fallback */
   (function initForm() {
     var f = document.getElementById('pForm');
     if (!f) return;
@@ -291,7 +291,7 @@
       var fd = new FormData(f);
       var ok = document.getElementById('pOk');
       try {
-        var r = await fetch('/', {
+        var r = await fetch('/api/project', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(fd).toString()
